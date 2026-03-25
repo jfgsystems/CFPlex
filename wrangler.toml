@@ -1,0 +1,27 @@
+name = "plex-oidc-bridge"
+main = "src/worker.js"
+compatibility_date = "2024-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+# ── KV Namespace ──────────────────────────────────────────────────────────────
+# Run: wrangler kv:namespace create OIDC_KV
+# Then paste the id below.
+[[kv_namespaces]]
+binding = "OIDC_KV"
+id = "YOUR_KV_NAMESPACE_ID"           # replace after: wrangler kv:namespace create OIDC_KV
+preview_id = "YOUR_KV_PREVIEW_ID"     # replace after: wrangler kv:namespace create OIDC_KV --preview
+
+# ── Environment Variables (non-secret) ───────────────────────────────────────
+[vars]
+# The public URL of this worker — used as the OIDC issuer.
+# Must exactly match what you register in CF Zero Trust.
+WORKER_URL = "https://plex-oidc-bridge.YOUR_SUBDOMAIN.workers.dev"
+
+# ── Secrets (set via `wrangler secret put <NAME>`) ────────────────────────────
+# PLEX_CLIENT_ID        – A UUID you generate; sent to Plex as X-Plex-Client-Identifier
+# OIDC_CLIENT_ID        – The Client ID you enter in CF Zero Trust IdP settings
+# OIDC_CLIENT_SECRET    – The Client Secret you enter in CF Zero Trust IdP settings
+#
+# Optional access restriction:
+# ALLOWED_PLEX_EMAILS   – Comma-separated list of allowed emails (leave unset = allow all)
+# PLEX_SERVER_ID        – Your Plex server's machineIdentifier (leave unset = skip check)

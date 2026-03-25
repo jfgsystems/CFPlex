@@ -1,0 +1,18 @@
+{
+  "name": "plex-oidc-bridge",
+  "version": "1.0.0",
+  "description": "Cloudflare Worker: Plex OAuth → OIDC bridge for CF Zero Trust",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "secrets": "bash scripts/set-secrets.sh",
+    "kv:create": "wrangler kv:namespace create OIDC_KV"
+  },
+  "dependencies": {
+    "jose": "^5.9.3"
+  },
+  "devDependencies": {
+    "wrangler": "^3.0.0"
+  }
+}
